@@ -1,5 +1,9 @@
+using Examcore.BusinessLogic.Services;
 using Examcore.DataAccess;
 using Examcore.DataAccess.Exceptions;
+using Examcore.DataAccess.Repositories;
+using Examcore.Presentation;
+using Examcore.Presentation.Forms;
 
 namespace Examcore
 {
@@ -12,11 +16,23 @@ namespace Examcore
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+            ProgramServices services;
 
             try
             {
                 SqliteConnectionFactory connectionFactory = SqliteConnectionFactory.CreateDefault();
                 new DatabaseInitializer(connectionFactory).Initialize();
+
+                var userRepository = new UserRepository(connectionFactory);
+                var examinationRepository = new ExaminationRepository(connectionFactory);
+                var questionRepository = new QuestionRepository(connectionFactory);
+                var attemptRepository = new AttemptRepository(connectionFactory);
+                var resultRepository = new ResultRepository(connectionFactory);
+                services = new ProgramServices(
+                    new AuthenticationService(userRepository),
+                    new TeacherDashboardService(userRepository, examinationRepository, questionRepository),
+                    new StudentDashboardService(examinationRepository, attemptRepository, resultRepository),
+                    new QuestionBankService(questionRepository));
             }
             catch (DataAccessException exception)
             {
@@ -46,7 +62,7 @@ namespace Examcore
                 return;
             }
 
-            Application.Run(new Form1());
+            Application.Run(new LoginForm(services));
         }
     }
 }
