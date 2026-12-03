@@ -1,0 +1,33 @@
+# Visual Studio and IDE state
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+*.vspscc
+*.vssscc
+CopilotSnapshots/
+
+# Build output
+**/bin/
+**/obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.pdb
+*.dll
+*.exe
+
+# Temporary and generated files
+*.cache
+*.log
+*.tmp
+*.temp
+*.pidb
+*.svclog
+
+# SQLite temporary journal files
+*.db-shm
+*.db-wal
